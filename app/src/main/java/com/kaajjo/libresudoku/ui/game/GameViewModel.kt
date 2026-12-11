@@ -328,7 +328,7 @@ class GameViewModel @Inject constructor(
             try {
                 settingsReady.await()
                 val entity = getBoardUseCase(navArgs.gameUid)
-                val saved = savedGameRepository.get(entity.uid).takeIf { navArgs.playedBefore }
+                val saved = savedGameRepository.get(entity.uid)
                 val initial = parser.parseBoard(entity.initialBoard, entity.type).map { row ->
                     row.map { it.copy(locked = it.value != 0) }
                 }

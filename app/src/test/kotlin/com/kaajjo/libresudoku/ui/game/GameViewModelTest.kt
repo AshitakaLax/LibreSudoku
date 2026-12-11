@@ -357,6 +357,23 @@ class GameViewModelTest {
     }
 
     @Test
+    fun `pausing and reopening a new game without played before preserves progress`() = runGameTest {
+        val viewModel = loadedGame()
+        viewModel.sendEvent(GameUiEvent.CellTapped(0, 0))
+        viewModel.sendEvent(GameUiEvent.NumberTapped(5))
+        viewModel.sendEvent(GameUiEvent.ScreenPaused)
+        runCurrent()
+
+        assertEquals("50" + SOLUTION.drop(2), persistedGame?.currentBoard)
+
+        val restoredViewModel = createViewModel()
+        restoredViewModel.sendEvent(GameUiEvent.ScreenResumed)
+        runCurrent()
+
+        assertEquals(5, restoredViewModel.uiState.value.gameBoard[0][0].value)
+    }
+
+    @Test
     fun `saved 12x12 game restores notes time and given cell locks`() = runGameTest {
         assertSavedGameRestored(GameType.Default12x12)
     }
